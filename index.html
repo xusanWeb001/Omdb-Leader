@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMDb Movies</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Omdb Leader</div>
+
+            <ul class="menu">
+                <li>Movies</li>
+                <li>Actors</li>
+                <li>Series</li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Discover Amazing Movies</h1>
+        <p>Search millions of movies and explore actors, ratings and more.)) only for Keanu</p>
+    </section>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search movie title...">
+        <button onclick="searchMovie()">Search</button>
+    </div>
+
+    <div class="loading" id="loading"></div>
+
+    <div class="movies" id="movies"></div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+
+            <span class="close" id="close">&times;</span>
+
+            <div id="movieDetails"></div>
+
+        </div>
+    </div>
+
+    <script src="./js/main.js"></script>
+
+</body>
+
+</html>
