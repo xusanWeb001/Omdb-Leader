@@ -1,116 +1,86 @@
-
 const API_KEY = "197d2ca3";
+
+const searchInput = document.querySelector(".search-input");
+const searchBtn = document.querySelector(".search-btn");
+const moviesList = document.querySelector(".movies-list");
+const themeBtn = document.querySelector(".theme-btn");
+const spinner = document.querySelector(".spinner-box");
+
+let theme = localStorage.getItem("theme") || "dark";
+
+if (theme === "light") {
+    document.body.classList.add("light");
+    themeBtn.textContent = "☀️";
+} else {
+    themeBtn.textContent = "🌙";
+}
+
+themeBtn.addEventListener("click", () => {
+
+    document.body.classList.toggle("light");
+
+    if (document.body.classList.contains("light")) {
+        localStorage.setItem("theme", "light");
+        themeBtn.textContent = "☀️";
+    } else {
+        localStorage.setItem("theme", "dark");
+        themeBtn.textContent = "🌙";
+    }
+
+});
+
+searchBtn.addEventListener("click", () => {
+    searchMovie();
+});
+
+searchInput.addEventListener("keydown", (e) => {
+
+    if (e.key === "Enter") {
+        searchMovie();
+    }
+
+});
 
 async function searchMovie() {
 
-    const query = document.getElementById("searchInput").value;
+    const value = searchInput.value.trim();
 
-    if (!query) return;
+    if (!value) return;
 
-    document.getElementById("loading").style.display = "block";
+    spinner.style.display = "flex";
+    moviesList.innerHTML = "";
 
     const res = await fetch(
-        `https://www.omdbapi.com/?s=${query}&apikey=${API_KEY}`
+        `https://www.omdbapi.com/?s=${value}&apikey=${API_KEY}`
     );
 
     const data = await res.json();
 
-    document.getElementById("loading").style.display = "none";
-
-    const movies = document.getElementById("movies");
-
-    movies.innerHTML = "";
+    spinner.style.display = "none";
 
     if (data.Search) {
 
-        data.Search.forEach(movie => {
+        data.Search.forEach((movie) => {
 
-            movies.innerHTML += `
-<div class="movie-card"
-onclick="showMovie('${movie.imdbID}')">
+            moviesList.innerHTML += `
+                <div class="card">
+                    <img src="${movie.Poster}" alt="${movie.Title}">
 
-<img src="${movie.Poster}" alt="">
-
-<div class="movie-info">
-<h3>${movie.Title}</h3>
-<p>${movie.Year}</p>
-</div>
-
-</div>
-`;
+                    <div class="info">
+                        <h3>${movie.Title}</h3>
+                        <p>${movie.Year}</p>
+                    </div>
+                </div>
+            `;
 
         });
 
     } else {
 
-        movies.innerHTML =
-            "<h2 style='text-align:center;width:100%'>No Movies Found</h2>";
+        moviesList.innerHTML = `
+            <h2>No Movies Found</h2>
+        `;
 
     }
 
 }
-
-async function showMovie(id) {
-
-    const res = await fetch(
-        `https://www.omdbapi.com/?i=${id}&apikey=${API_KEY}`
-    );
-
-    const movie = await res.json();
-
-    document.getElementById("movieDetails").innerHTML = `
-
-<div class="details">
-
-<img src="${movie.Poster}" alt="">
-
-<div class="text">
-
-<h2>${movie.Title}</h2>
-
-<p><strong>Year:</strong> ${movie.Year}</p>
-
-<p><strong>Genre:</strong> ${movie.Genre}</p>
-
-<p><strong>Director:</strong> ${movie.Director}</p>
-
-<p><strong>IMDb Rating:</strong> ⭐ ${movie.imdbRating}</p>
-
-<p><strong>Runtime:</strong> ${movie.Runtime}</p>
-
-<p><strong>Plot:</strong> ${movie.Plot}</p>
-
-<div class="actors">
-
-<h3>🎭 Actors</h3>
-
-<p>${movie.Actors}</p>
-
-</div>
-
-</div>
-
-</div>
-
-`;
-
-    document.getElementById("modal").style.display = "flex";
-
-}
-
-document.getElementById("close").onclick = () => {
-    document.getElementById("modal").style.display = "none";
-}
-
-window.onclick = (e) => {
-    if (e.target.id === "modal") {
-        document.getElementById("modal").style.display = "none";
-    }
-}
-
-document.getElementById("searchInput")
-    .addEventListener("keypress", (e) => {
-        if (e.key === "Enter") {
-            searchMovie();
-        }
-    });

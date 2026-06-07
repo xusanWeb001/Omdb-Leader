@@ -4,50 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OMDb Movies</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <title>Movies</title>
     <link rel="stylesheet" href="./css/main.css">
 </head>
 
 <body>
 
     <header>
-        <nav>
-            <div class="logo">Omdb Leader</div>
+        <h2>OMDb Movies</h2>
 
-            <ul class="menu">
-                <li>Movies</li>
-                <li>Actors</li>
-                <li>Series</li>
-            </ul>
-        </nav>
+        <ul>
+            <li>Movies</li>
+            <li>Actors</li>
+            <li>Series</li>
+        </ul>
+
+        <button class="theme-btn">🌙</button>
     </header>
 
-    <section class="hero">
-        <h1>Discover Amazing Movies</h1>
-        <p>Search millions of movies and explore actors, ratings and more.)) only for Keanu</p>
-    </section>
-
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search movie title...">
-        <button onclick="searchMovie()">Search</button>
+    <div class="search-box">
+        <input type="text" class="search-input" placeholder="Search movie...">
+        <button class="search-btn">Search</button>
     </div>
-
-    <div class="loading" id="loading"></div>
-
-    <div class="movies" id="movies"></div>
-
-    <div class="modal" id="modal">
-        <div class="modal-content">
-
-            <span class="close" id="close">&times;</span>
-
-            <div id="movieDetails"></div>
-
+    <div class="spinner-box">
+        <div class="spinner">
+            <div class="spinnerin"></div>
         </div>
     </div>
+    <div class="movies-list"></div>
 
     <script src="./js/main.js"></script>
 
